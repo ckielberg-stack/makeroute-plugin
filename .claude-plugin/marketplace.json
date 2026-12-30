@@ -1,0 +1,14 @@
+{
+  "name": "makeroute",
+  "description": "Makeroute's plugin for Claude Code and Codex",
+  "owner": {
+    "name": "Makeroute"
+  },
+  "plugins": [
+    {
+      "name": "makeroute",
+      "source": "./plugins/makeroute",
+      "description": "Turns a hardware design into a build plan: what can be ordered, what is missing, and which suppliers can make or sell each part."
+    }
+  ]
+}

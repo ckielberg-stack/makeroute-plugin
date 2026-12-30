@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "makeroute": {
+      "type": "http",
+      "url": "https://makeroute.app/mcp"
+    }
+  }
+}

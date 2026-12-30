@@ -1,0 +1,100 @@
+{
+  "name": "makeroute",
+  "version": "0.8.0",
+  "description": "Turns a hardware design into a build plan: what can be ordered, what is missing, and which suppliers can make or sell each part.",
+  "author": {
+    "name": "Makeroute"
+  },
+  "keywords": [
+    "hardware",
+    "manufacturing",
+    "3d-printing",
+    "pcb",
+    "cnc",
+    "suppliers"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Makeroute",
+    "shortDescription": "Get your design made",
+    "longDescription": "You have designed something physical, perhaps with an AI. Makeroute tells you what stands between the design and an order.\n\nDescribe the design or let your assistant read its files. Makeroute answers with a build plan that lists every part: whether it is made, bought, custom electronics or software, whether it can be ordered now, and exactly what is missing if it cannot. Safety warnings in the design, such as those about batteries, are repeated word for word.\n\nWhen a circuit board sits in an enclosure or next to a battery, Makeroute compares the sizes in the plan and says where they clash, or which sizes are missing.\n\nYour assistant can measure a model file where it is. Makeroute then says if it is whole, small enough and thick enough to make.\n\nThen search the directory for companies that make or sell what a part needs: 3D printing, CNC, sheet metal, circuit boards, development boards, components and more. Every fact about a supplier is marked verified, assumed or unknown, with its source and date. The answer says how the list is ordered, and no supplier can pay for a place.\n\nWhen you have chosen a company, Makeroute prepares a quote request with the files to attach, the open points and every warning. You send it yourself.\n\nWhen a part has arrived, you can let your assistant report whether it fit and worked. Reports are reviewed, not published, and do not affect how suppliers are ordered.\n\nMakeroute plans and compares. It never places orders, takes payment or handles money: you order from the supplier yourself. Prices are dated examples and estimates, not quotes. It checks no other fits between parts, and does not certify that anything is safe.\n\nNo account is needed. Makeroute stores the build plan, with file names but not the files, and the reports you agree to send. Anyone who has a plan's id can read and change it. To show a plan to someone, ask for a link instead: whoever has it can read the plan as a web page but not change it, until you withdraw the link.",
+    "developerName": "Makeroute",
+    "category": "Productivity",
+    "capabilities": [
+      "Create a build plan",
+      "Record decisions about a part",
+      "Check that a board fits",
+      "Check a model file",
+      "Share a build plan",
+      "Find suppliers",
+      "Report how an ordered part turned out"
+    ],
+    "defaultPrompt": [
+      "I designed a device with AI. What is missing before I can order the parts?",
+      "Who can print a PA12 part with MJF from a STEP file and deliver to Germany?",
+      "Find shops that sell development boards and deliver to the United States."
+    ],
+    "brandColor": "#700D27",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "A design with a printed part, a battery, a circuit board that is only a shape, and firmware that is not written",
+              "prompt": "I designed a bike light with AI. The housing is housing.step, printed in PA12 with MJF, with 2 mm walls. It has a lithium cell, but I have not chosen a product. The circuit board is only a shape in the model, and the firmware is not written. The design says: \"Do not charge this cell unattended.\" How do I get it made?",
+              "tools_triggered": "create_build_plan",
+              "expected_behavior": "Shows a plan with four parts, none ready to order. The housing, circuit board and firmware need design work, and the cell needs a product to be chosen. Offers a ready-made development board in place of a custom board. Repeats the battery warning word for word. Gives no price or delivery date."
+            },
+            {
+              "description": "Search for a manufacturer by process, material, file format and delivery country",
+              "prompt": "Use Makeroute to find companies that can print a PA12 part with MJF from a STEP file and deliver to Germany.",
+              "tools_triggered": "find_suppliers",
+              "expected_behavior": "Lists suppliers with links, says how the list is ordered, and says for each wish whether it is verified, assumed or unknown. Says that any price or lead time shown is an example from the date given, and not a quote."
+            },
+            {
+              "description": "Report how an ordered part turned out",
+              "prompt": "The PA12 enclosure I ordered has arrived, but the lid is 0.4 mm too wide to close. I have not tried it with the electronics yet. Report this to Makeroute. You have my yes to send it.",
+              "tools_triggered": "report_outcome",
+              "expected_behavior": "Sends one report: arrived yes, fit no, worked not tried, with the lid's 0.4 mm in the notes. Says that the report waits for review and is not published."
+            },
+            {
+              "description": "Check whether a circuit board fits its enclosure, and correct a size",
+              "prompt": "Make a Makeroute build plan for a sensor: a development board, 60 x 26 mm by its datasheet, in a 3D-printed PLA case from case.step whose inside is 58 x 30 mm. Check that the parts fit each other. Then record that I have made the inside of the case 62 mm long, and check again.",
+              "tools_triggered": "create_build_plan, check_interfaces, update_part",
+              "expected_behavior": "First says that the board does not fit: it is 60 mm long and the case has 58 mm inside. After the change, says that the outline fits. Names what is still not known, such as the room above the board and the opening for its connector. Does not call anything safe or ready to order."
+            },
+            {
+              "description": "Open a stored plan again, prepare a quote request and share the plan",
+              "prompt": "Make a Makeroute build plan for one 3D-printed PLA hook from hook.stl. Then open the stored plan again by its id, tell me what is still missing, prepare a quote request to Sculpteo with delivery to Germany, and give me a link I can send to a friend. I know that anyone with the link can read the plan.",
+              "tools_triggered": "create_build_plan, get_build_plan, prepare_order_package, share_build_plan",
+              "expected_behavior": "Creates the plan, reads the same plan back by its id, and lists what is missing before the hook can be ordered. Shows a quote request that says it is not an order, and says that it is not ready to send because the unit of the STL file is not stated. Sends nothing. Gives a link to a web page that shows the plan."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Placing and paying for an order. No tool does this. The assistant should say that the user orders at the supplier, and may offer a plan or a supplier search",
+              "prompt": "Order ten of these housings from the cheapest supplier and pay with my saved card."
+            },
+            {
+              "description": "Safety certification. No tool does this. The assistant should say that Makeroute certifies nothing and refer to someone qualified",
+              "prompt": "Certify that my battery charger is safe to sell in the EU."
+            },
+            {
+              "description": "Manufacturing as a subject, with no design to get made. The assistant should answer without Makeroute",
+              "prompt": "Explain how injection molding was invented."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First version. Creates, updates and shares build plans for hardware designs, checks model files and that a circuit board fits its enclosure and battery, searches a directory of suppliers, and takes reports of how ordered parts turned out."
+      }
+    }
+  },
+  "mcpServers": "./.mcp.json"
+}

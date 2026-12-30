@@ -1,0 +1,10 @@
+{
+  "name": "makeroute",
+  "displayName": "Makeroute",
+  "version": "0.8.0",
+  "description": "Turns a hardware design into a build plan: what can be ordered, what is missing, and which suppliers can make or sell each part.",
+  "author": {
+    "name": "Makeroute"
+  },
+  "privacyPolicyUrl": "https://makeroute.app/privacy"
+}
