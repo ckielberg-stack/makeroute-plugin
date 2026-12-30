@@ -8,7 +8,7 @@
     {
       "name": "makeroute",
       "source": "./",
-      "description": "Turns a hardware design into a build plan: what can be ordered, what is missing, and which suppliers can make or sell each part."
+      "description": "Helps turn hardware designs into build plans around real parts and manufacturing limits, showing what can be ordered, what is missing, checking files, and finding suppliers for each part."
     }
   ]
 }

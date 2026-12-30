@@ -1,7 +1,7 @@
 {
   "name": "makeroute",
-  "version": "0.9.0",
-  "description": "Turns a hardware design into a build plan: what can be ordered, what is missing, and which suppliers can make or sell each part.",
+  "version": "0.10.0",
+  "description": "Helps turn hardware designs into build plans around real parts and manufacturing limits, showing what can be ordered, what is missing, checking files, and finding suppliers for each part.",
   "author": {
     "name": "Makeroute"
   },
@@ -17,10 +17,12 @@
   "interface": {
     "displayName": "Makeroute",
     "shortDescription": "Get your design made",
-    "longDescription": "You have designed something physical, perhaps with an AI. Makeroute tells you what stands between the design and an order.\n\nDescribe the design or let your assistant read its files. Makeroute answers with a build plan that lists every part: whether it is made, bought, custom electronics or software, whether it can be ordered now, and exactly what is missing if it cannot. Safety warnings in the design, such as those about batteries, are repeated word for word.\n\nWhen a circuit board sits in an enclosure or next to a battery, Makeroute compares the sizes in the plan and says where they clash, or which sizes are missing.\n\nYour assistant can measure a model file where it is. Makeroute then says if it is whole, small enough and thick enough to make.\n\nThen search the directory for companies that make or sell what a part needs: 3D printing, CNC, sheet metal, circuit boards, development boards, components and more. Every fact about a supplier is marked verified, assumed or unknown, with its source and date. The answer says how the list is ordered, and no supplier can pay for a place.\n\nWhen you have chosen a company, Makeroute prepares a quote request with the files to attach, the open points and every warning. You send it yourself.\n\nWhen a part has arrived, you can let your assistant report whether it fit and worked. Reports are reviewed, not published, and do not affect how suppliers are ordered.\n\nMakeroute plans and compares. It never places orders, takes payment or handles money: you order from the supplier yourself. Prices are dated examples and estimates, not quotes. It checks no other fits between parts, and does not certify that anything is safe.\n\nNo account is needed. Makeroute stores the build plan, with file names but not the files, and the reports you agree to send. Anyone who has a plan's id can read and change it. To show a plan to someone, ask for a link instead: whoever has it can read the plan as a web page but not change it, until you withdraw the link.",
+    "longDescription": "Building something physical with an AI assistant? Makeroute helps you design around real parts and manufacturing limits, and tells you what stands between a design and an order.\n\nBefore drawing CAD, look up ready-made hardware components (boards, displays, sensors, batteries, fasteners) whose makers publish exact dimensions, voltages and gotchas, and check sourced manufacturing limits (walls, flame ratings, CNC holes and corners, sheet-metal bends, PCB rules) for your process and material.\n\nDescribe a design or let your assistant read its files. Makeroute answers with a build plan listing every part: whether it is made, bought, custom electronics or software, whether it can be ordered now, and what is missing if not. Safety warnings, such as those about batteries, are repeated word for word.\n\nWhen a circuit board sits in an enclosure or next to a battery, Makeroute compares the sizes in the plan and flags clashes or missing dimensions. Your assistant can measure model, drawing and PCB files locally; Makeroute judges whether they can be made.\n\nSearch the directory for companies that make or sell each part. Every supplier fact is marked verified, assumed or unknown with its source and date, the ordering is stated, and no supplier can pay for a place. When you choose a company, Makeroute prepares a quote request with files, open points and warnings for you to send.\n\nAfter parts arrive, you can report whether they fit and worked. Reports are reviewed, not published, and do not affect supplier ordering.\n\nMakeroute plans and compares. It never places orders, takes payment or certifies safety. Prices are dated examples, not quotes. No account is needed; build plans (with file names, not files) and consented reports are stored, and plans can be shared via a revocable read-only link.",
     "developerName": "Makeroute",
     "category": "Productivity",
     "capabilities": [
+      "Find ready-made parts with real dimensions",
+      "Check manufacturing limits before drawing",
       "Create a build plan",
       "Record decisions about a part",
       "Check that a board fits",

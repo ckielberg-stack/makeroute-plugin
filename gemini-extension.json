@@ -1,7 +1,7 @@
 {
   "name": "makeroute",
-  "version": "0.9.0",
-  "description": "Turns a hardware design into a build plan: what can be ordered, what is missing, and which suppliers can make or sell each part.",
+  "version": "0.10.0",
+  "description": "Helps turn hardware designs into build plans around real parts and manufacturing limits, showing what can be ordered, what is missing, checking files, and finding suppliers for each part.",
   "mcpServers": {
     "makeroute": {
       "httpUrl": "https://makeroute.app/mcp"
