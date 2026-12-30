@@ -4,16 +4,48 @@ You have designed something physical, perhaps with an AI. Makeroute tells you wh
 
 ## Install it
 
-Claude Code, in a terminal. Type `/reload-plugins` in a session that is already open.
+In a terminal. Then start a new session, or type `/reload-plugins` in Claude Code.
+
+Claude Code:
 
 ```sh
 claude plugin marketplace add ckielberg-stack/makeroute-plugin && claude plugin install makeroute@makeroute
 ```
 
-Codex, in a terminal. Then start a new session.
+Codex:
 
 ```sh
 codex plugin marketplace add ckielberg-stack/makeroute-plugin && codex plugin add makeroute@makeroute
+```
+
+Gemini CLI:
+
+```sh
+gemini extensions install https://github.com/ckielberg-stack/makeroute-plugin
+```
+
+Antigravity CLI. Made from Google's documentation, and not tried by us:
+
+```sh
+agy plugin install https://github.com/ckielberg-stack/makeroute-plugin
+```
+
+GitHub Copilot CLI:
+
+```sh
+copilot plugin marketplace add ckielberg-stack/makeroute-plugin && copilot plugin install makeroute@makeroute
+```
+
+Grok Build in the terminal. It asks for `--trust`, since a plugin can run scripts on your computer. We have not tried the desktop app, formerly Cursor:
+
+```sh
+grok plugin install ckielberg-stack/makeroute-plugin --trust
+```
+
+Any other agent: add `https://makeroute.app/mcp` as an MCP server over HTTP. Then add the skill, and choose your agent when the command asks. We tried this with OpenCode:
+
+```sh
+npx skills add ckielberg-stack/makeroute-plugin -g
 ```
 
 ## Use it

@@ -1,0 +1,10 @@
+{
+  "name": "makeroute",
+  "version": "0.9.0",
+  "description": "Turns a hardware design into a build plan: what can be ordered, what is missing, and which suppliers can make or sell each part.",
+  "mcpServers": {
+    "makeroute": {
+      "httpUrl": "https://makeroute.app/mcp"
+    }
+  }
+}
