@@ -62,6 +62,7 @@ There is no `prepare_order_package`. Write the quote request yourself: what is a
 - Keep-out areas written into the order, not only into the 3D model (if it sits in an enclosure or near a battery)
 - Tracks, holes and size within the board maker's limits
 - Power and charging specified (for battery designs)
+- Circuit and layout reviewed by someone who knows electronics
 - For mains voltage: reviewed by someone qualified, or for a bought product: its safety approval seen
 
 **Software**

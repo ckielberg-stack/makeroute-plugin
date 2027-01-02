@@ -305,6 +305,7 @@ function findFeatures(mesh, surfaces, rays, tolerance, progress) {
   const ways = toolWays(surfaces);
   return {
     holes: findHoles(holes, isFree),
+    d_holes: findDHoles(rounds, rays, isFree, off),
     corners: findCorners(
       rounds.filter((r) => covered(r) < cornerDegrees),
       isFree
@@ -392,10 +393,10 @@ function group(found, size, ease) {
   }
   return [...groups.values()];
 }
-function isOpen(r, way, isFree) {
+function isOpen(r, way, isFree, width = r.radius) {
   const [u, v] = squareTo(r.axis);
   const middle = middleOf(r);
-  const near = r.radius * 0.95;
+  const near = width * 0.95;
   const starts = [
     middle,
     ...[near, -near].flatMap((d) => [along(middle, u, d), along(middle, v, d)])
@@ -416,6 +417,40 @@ function findHoles(rounds, isFree) {
   );
   const narrowest = all.toSorted((a, b) => a.diameter_mm - b.diameter_mm).slice(0, 5);
   return all.filter((h, i2) => i2 < mostKept - 5 || narrowest.includes(h));
+}
+function findDHoles(rounds, rays, isFree, off) {
+  const found = rounds.flatMap((r) => {
+    const { first, last } = arc(r.degrees);
+    const gap = 360 - (last - first);
+    if (gap <= 360 - holeDegrees || gap >= 180 - 5) return [];
+    const [u, v] = squareTo(r.axis);
+    const middle = middleOf(r);
+    const to = (degree) => {
+      const angle = degree * Math.PI / 180;
+      return along(along([0, 0, 0], u, Math.cos(angle)), v, Math.sin(angle));
+    };
+    const flat3 = r.radius * Math.cos(gap * Math.PI / 360);
+    const isFlat = [-0.6, 0, 0.6].every((part) => {
+      const turned = part * gap / 2;
+      const hit = rays.first(middle, to(last + gap / 2 + turned), 0);
+      const expected = flat3 / Math.cos(turned * Math.PI / 180);
+      return hit && Math.abs(hit.distance - expected) < Math.max(off, r.radius * 0.03);
+    });
+    if (!isFlat) return [];
+    const straight = rays.first(middle, to(last + gap / 2), 0)?.distance ?? flat3;
+    return {
+      diameter_mm: hundredth(r.radius * 2),
+      across_mm: hundredth(r.radius + straight),
+      depth_mm: hundredth(r.to - r.from),
+      through: [r.axis, reverse(r.axis)].every((way) => isOpen(r, way, isFree, flat3)),
+      at: middle
+    };
+  });
+  return group(
+    found,
+    (h) => `${h.diameter_mm} ${h.across_mm} ${h.depth_mm} ${h.through}`,
+    (h) => h.diameter_mm / h.depth_mm
+  ).slice(0, mostKept);
 }
 function findCorners(rounds, isFree) {
   const found = rounds.flatMap((r) => {
